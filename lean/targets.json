@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-202344-275C-FrasserExpandedFlagGraphAutomorphismClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ca75c8b1376b19198f882feadc6b95b8e20cafa9eea694f49ecdef8bdc1aba25",
+      "source": {
+        "revision": "e7df29370cce6a7a1c62aa4e023afc25fff31e2c",
+        "path": "README.md",
+        "sha256": "527e611b06f6dd514edfdf37ab91c51e9cbff7f56f32fb6bc3913b4f74ae9ac7",
+        "authors": [
+          "Carlos E. Frasser"
+        ],
+        "locator": "§6.5, Problem 3, printed page 21. 第 6.5 节 Problem 3，印刷页第 21 页。",
+        "prior_credit": "Carlos E. Frasser proposed the problem, defined the expansion, and observed the natural lift and the subgroup of permutations within the point cliques. The paper credits A. Etgar and N. Linial for the base graph construction and its geodetic properties. Carlos E. Frasser 提出此问题，定义展开图，并指出自然提升及点团内置换得到的子群。论文将底图构造及其测地性质归功于 A. Etgar 和 N. Linial。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that each automorphism of $G_K(\\mathcal D)$ has a unique description by a design automorphism $(s,t)$ and a family $(\\sigma_p)_{p\\in P}$ of permutations of $[K]$. The specified action sends a point copy $(p,i)$ to $(s(p),\\sigma_p(i))$ and a flag $(p,B)$ to $(s(p),t(B))$. Every such choice gives a graph automorphism. Prove that composing $(s,t,(\\sigma_p))$ after $(s',t',(\\tau_p))$ gives the data\n$$\\bigl(s\\circ s',\\,t\\circ t',\\,(\\sigma_{s'(p)}\\circ\\tau_p)_{p\\in P}\\bigr).$$\nIn particular, the identity coordinate permutations give a homomorphic lift of every design automorphism. The kernel of the projection onto the design automorphism group is $\\prod_{p\\in P}\\operatorname{Sym}([K])$, which is trivial for $K=1$.",
+          "title": "Frasser’s automorphism classification problem for expanded flag graphs",
+          "value": "The classification determines the entire automorphism group and how the design action composes with the independent point-clique permutations."
+        },
+        "zh": {
+          "statement": "证明 $G_K(\\mathcal D)$ 的每个自同构都由一个设计自同构 $(s,t)$ 和一族 $[K]$ 上的置换 $(\\sigma_p)_{p\\in P}$ 唯一给出。该作用将点副本 $(p,i)$ 送到 $(s(p),\\sigma_p(i))$，将旗标 $(p,B)$ 送到 $(s(p),t(B))$。每种这样的选择都给出图自同构。证明先作用 $(s',t',(\\tau_p))$ 再作用 $(s,t,(\\sigma_p))$ 时，复合的数据为\n$$\\bigl(s\\circ s',\\,t\\circ t',\\,(\\sigma_{s'(p)}\\circ\\tau_p)_{p\\in P}\\bigr).$$\n特别地，取恒等坐标置换给出所有设计自同构的同态提升。到设计自同构群的投影之核为 $\\prod_{p\\in P}\\operatorname{Sym}([K])$，在 $K=1$ 时为平凡群。",
+          "title": "Frasser 的展开旗图自同构分类问题",
+          "value": "该分类确定完整自同构群，并说明设计作用怎样与各点团内的独立置换复合。"
+        }
+      }
+    }
+  }
 }
