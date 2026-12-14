@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ca75c8b1376b19198f882feadc6b95b8e20cafa9eea694f49ecdef8bdc1aba25",
-      "source": {
-        "revision": "e7df29370cce6a7a1c62aa4e023afc25fff31e2c",
-        "path": "README.md",
-        "sha256": "527e611b06f6dd514edfdf37ab91c51e9cbff7f56f32fb6bc3913b4f74ae9ac7",
-        "authors": [
-          "Carlos E. Frasser"
-        ],
-        "locator": "§6.5, Problem 3, printed page 21. 第 6.5 节 Problem 3，印刷页第 21 页。",
-        "prior_credit": "Carlos E. Frasser proposed the problem, defined the expansion, and observed the natural lift and the subgroup of permutations within the point cliques. The paper credits A. Etgar and N. Linial for the base graph construction and its geodetic properties. Carlos E. Frasser 提出此问题，定义展开图，并指出自然提升及点团内置换得到的子群。论文将底图构造及其测地性质归功于 A. Etgar 和 N. Linial。"
-      },
       "reading": {
         "en": {
           "statement": "Prove that each automorphism of $G_K(\\mathcal D)$ has a unique description by a design automorphism $(s,t)$ and a family $(\\sigma_p)_{p\\in P}$ of permutations of $[K]$. The specified action sends a point copy $(p,i)$ to $(s(p),\\sigma_p(i))$ and a flag $(p,B)$ to $(s(p),t(B))$. Every such choice gives a graph automorphism. Prove that composing $(s,t,(\\sigma_p))$ after $(s',t',(\\tau_p))$ gives the data\n$$\\bigl(s\\circ s',\\,t\\circ t',\\,(\\sigma_{s'(p)}\\circ\\tau_p)_{p\\in P}\\bigr).$$\nIn particular, the identity coordinate permutations give a homomorphic lift of every design automorphism. The kernel of the projection onto the design automorphism group is $\\prod_{p\\in P}\\operatorname{Sym}([K])$, which is trivial for $K=1$.",
@@ -35,7 +23,43 @@
           "title": "Frasser 的展开旗图自同构分类问题",
           "value": "该分类确定完整自同构群，并说明设计作用怎样与各点团内的独立置换复合。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k = 3 及 K = 1 均在冻结范围。K = 1 用三角形识别旗标，坐标核平凡。K ≥ 2 用相同闭邻域的非单点等价类识别点纤维。k < v 排除完整区组情形，1 ≤ K 排除空点纤维。",
+        "correspondence": {
+          "conclusion": "每个图自同构恰由一对双向保关联的置换和每点一个独立坐标置换给出。每组数据都提升为图自同构。复合先作用第二项，并在第二项送达的点取第一项的坐标置换。投影有恒等坐标截面，其核为各点坐标对称群的直积。https://arxiv.org/pdf/2612.17499v1#page=21 https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/D5/S3/Geometry/FiniteGeometry/FrasserFlagAutomorphisms.lean#L273 https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/D5/S3/Geometry/FiniteGeometry/FrasserFlagAutomorphisms.lean#L444",
+          "correspondence": "frasserLift 给出全部数据的图作用，存在唯一量词断言该作用给出双射参数化。第二个合取将 frasserComp 的显式公式传到图自同构复合。通过双射传回群律后，取设计分量得到满同态，恒等坐标数据给出截面。核等于设计分量为恒等的全部坐标族。https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/D5/S3/Geometry/FiniteGeometry/FrasserFlagAutomorphisms.lean#L232 https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/D5/S3/Geometry/FiniteGeometry/FrasserFlagAutomorphisms.lean#L273 https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/D5/S3/Geometry/FiniteGeometry/FrasserFlagAutomorphisms.lean#L422",
+          "definitions": "Definition 3.1 的顶点是点副本与旗标的不交并。边分为同点的不同副本、同区组的不同旗标、同点的副本与旗标。Lean 用 Fin K、关联子类型和 Sum 表示这些对象。K = 1 时删除唯一的副本坐标，得到与 Definition 2.2 的自然同构。设计自同构为双向保关联的点置换和区组置换。https://arxiv.org/pdf/2612.17499v1#page=6 https://arxiv.org/pdf/2612.17499v1#page=9 https://arxiv.org/pdf/2612.17499v1#page=10",
+          "hypotheses": "任取有限对称 2-(v,k,1) 设计和整数 K ≥ 1。点和区组各有 v 个，区组大小及点重复数为 k，且 3 ≤ k < v。不同点对恰有一个共同区组。Lean 量化点类型、区组类型、自然数 v、k、K 和关联 I，再用有限等势证书及逐点对的存在唯一表达这些假设。https://arxiv.org/pdf/2612.17499v1#page=5 https://arxiv.org/pdf/2612.17499v1#page=12",
+          "reviewer": "site-review-oTjzsb2jKif2-zaAuldEQ9Xv2VIw7zNYJDEr_IFnp_I",
+          "scope": "逐字证据采用冻结英文 README 第 5 至 7、15 行及冻结 Target。对固定原文、登记、实施件和 Trureturing 档案作来源审查。Solution.lean 的适配及证明推理按静态文本核对。https://github.com/lean4human/L4H-20261214-202344-275C-FrasserExpandedFlagGraphAutomorphismClassification/blob/e7df29370cce6a7a1c62aa4e023afc25fff31e2c/README.md https://github.com/lean4human/L4H-20261214-202344-275C-FrasserExpandedFlagGraphAutomorphismClassification/blob/e7df29370cce6a7a1c62aa4e023afc25fff31e2c/lean/targets/proposition/Target.lean https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/Problems/frasser-2026-expanded-flag-graph-automorphisms.md",
+          "source_statement": "Carlos E. Frasser 在 arXiv:2612.17499v1《From Projective Planes to Symmetric Designs: Regular K-Geodetic Graphs via Clique-Expansion of Flag Graphs》第 6.5 节 Problem 3 询问展开旗图的完整自同构群，以及底层 BIBD 的自同构如何提升。印刷页与 PDF 页均为 21。原文接着给出自然设计作用和点团内独立置换形成的子群。https://arxiv.org/pdf/2612.17499v1#page=21"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用 Equiv、Fin、Sum、子类型和 SimpleGraph 同构。固定 Solution.lean 把区组大小证书和 k ≥ 3 转为每区组有三个不同点，并把冻结数据逐字段转到上游 classification 与 AutomorphismData.lift_comp。https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/D5/S3/Geometry/FiniteGeometry/FrasserFlagAutomorphisms.lean#L50 https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/D5/S3/Geometry/FiniteGeometry/FrasserFlagAutomorphisms.lean#L273 https://github.com/the-omega-institute/trureturing/blob/8ed1c593de7ad9c2f65146405830f26554839db7/D5/S3/Geometry/FiniteGeometry/FrasserFlagAutomorphisms.lean#L444",
+        "domains": "P 和区组类型可处于独立宇宙，有限性由与 Fin v 等势保证。I 是两类对象之间的命题值关系。[K] 从 1 起编号，减一对应 Fin K。结论量化整个图自同构群及所有设计与坐标数据的有序对。",
+        "evidence": {
+          "audit_sha256": "4a0d2d900327b89c3e000d1561a8f4a600a9315b28f7f3dd64edb89a2838d2da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32758b7ed91abf457ba38b342a50cd49b72dada76344bf686e9e16c3b7fd3dd3"
+        },
+        "nonvacuity": "论文第 3 页的 Fano 平面取 v = 7、k = 3，给出每个 K ≥ 1 的实例。恒等数据给出图恒等。K ≥ 2 时，一个点纤维内的换位给出非平凡的核元素。https://arxiv.org/pdf/2612.17499v1#page=3",
+        "preparer": "site-publication-e7df29370cce6a7a1c62aa4e023afc25fff31e2c",
+        "reviewer": "site-review-oTjzsb2jKif2-zaAuldEQ9Xv2VIw7zNYJDEr_IFnp_I",
+        "source_sha256": "527e611b06f6dd514edfdf37ab91c51e9cbff7f56f32fb6bc3913b4f74ae9ac7",
+        "target_digest": "ca75c8b1376b19198f882feadc6b95b8e20cafa9eea694f49ecdef8bdc1aba25"
+      },
+      "source": {
+        "authors": [
+          "Carlos E. Frasser"
+        ],
+        "locator": "§6.5, Problem 3, printed page 21. 第 6.5 节 Problem 3，印刷页第 21 页。",
+        "path": "README.md",
+        "prior_credit": "Carlos E. Frasser proposed the problem, defined the expansion, and observed the natural lift and the subgroup of permutations within the point cliques. The paper credits A. Etgar and N. Linial for the base graph construction and its geodetic properties. Carlos E. Frasser 提出此问题，定义展开图，并指出自然提升及点团内置换得到的子群。论文将底图构造及其测地性质归功于 A. Etgar 和 N. Linial。",
+        "revision": "e7df29370cce6a7a1c62aa4e023afc25fff31e2c",
+        "sha256": "527e611b06f6dd514edfdf37ab91c51e9cbff7f56f32fb6bc3913b4f74ae9ac7"
+      },
+      "state": "ready",
+      "target_digest": "ca75c8b1376b19198f882feadc6b95b8e20cafa9eea694f49ecdef8bdc1aba25"
     }
   }
 }
